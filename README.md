@@ -1,6 +1,34 @@
-# ComedorUNI
+# ComedorUNI — Arquitectura de Soluciones de Software
 
-Sistema de turnos del comedor universitario: reserva de raciones, consulta de cola, confirmación, cancelación y notificaciones. Backend FastAPI, PostgreSQL, Redis, RabbitMQ y app React Native/Expo.
+[![CI Build](https://github.com/franzinga/ComedorUNI-GestionDeColas/actions/workflows/ci.yml/badge.svg)](https://github.com/franzinga/ComedorUNI-GestionDeColas/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-ASGI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![RabbitMQ](https://img.shields.io/badge/RabbitMQ-3-FF6600?logo=rabbitmq&logoColor=white)](https://www.rabbitmq.com/)
+[![Architecture](https://img.shields.io/badge/Architecture-import--linter%20enforced-6E40C9)](.importlinter)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Diseño, documentación y verificación automatizada de la **arquitectura de software** para el sistema de turnos del Comedor Universitario (FIIS – Universidad Nacional de Ingeniería): reserva de raciones bajo concurrencia, consulta de cola en tiempo real, confirmación/cancelación, notificaciones asíncronas y contrato de menú (`/v1/menu`).
+
+> **Enfoque de este repositorio:** Proyecto del curso **Arquitectura de Soluciones de Software (UNI – FIIS)** enfocado en atributos de calidad medibles, decisiones arquitectónicas (**ADRs**), **Modelo C4**, fronteras modulares verificadas en CI (**`import-linter`**), resiliencia (*timeouts*, reintentos y *circuit breakers*) y pruebas de carga. *(Es un proyecto distinto en enfoque y alcance al repositorio de Construcción de Software II / V&V: [`SW707U-CS2-ComedorUni`](https://github.com/franzinga/SW707U-CS2-ComedorUni)).*
+
+---
+
+## Diagrama de Contenedores (Modelo C4)
+
+![Diagrama de Contenedores C4 — ComedorUNI](docs/c4/img/Contenedores.png)
+
+*Ver todos los niveles del modelo (Contexto, Contenedores, Componentes, Reserva y Menú) en [`docs/c4/README.md`](docs/c4/README.md).*
+
+### Pilares arquitectónicos verificables
+
+- **Monolito Modular con fronteras verificadas en CI (`.importlinter`):** 5 módulos independientes (`identidad`, `colas`, `oferta`, `avisos`, `seguimiento`) con 4 contratos automáticos que impiden que el dominio importe FastAPI, Pydantic, PostgreSQL, Redis o RabbitMQ.
+- **Decisiones registradas (ADRs):** estilo monolito modular ([ADR-002](docs/adr/ADR-002-estilo-arquitectonico-monolito-modular.md)), control transaccional de concurrencia ([ADR-003](docs/adr/ADR-003-control-concurrencia-asignacion-turnos.md)), sincronización de WebSockets entre workers ([ADR-004](docs/adr/ADR-004-sincronizacion-websockets-entre-workers.md)) y configuración cliente ([ADR-001](docs/adr/ADR-001-backend-url-configuration.md)).
+- **Resiliencia ante fallas de infraestructura:** *timeouts* explícitos, reintentos (`tenacity`) y *circuit breakers* (`pybreaker`) sobre RabbitMQ y PostgreSQL ([`docs/resiliencia.md`](docs/resiliencia.md)), además de carga diferida (*lazy import*) del módulo biométrico para aislar el arranque de la API.
+- **Contrato API separado:** especificación OpenAPI independiente para [`/v1/menu`](docs/api/openapi.yaml) con autenticación JWT y *rate limiting* en Redis.
+
+---
 
 ## Código y documentación
 
@@ -314,3 +342,18 @@ Los capítulos 0–17 siguientes son material histórico. Para describir el cód
   - [17.2. Módulo 2 / Integrante 2](historico/17/17.2/17.2.md)
   - [17.3. Módulo 3 / Integrante 3](historico/17/17.3/17.3.md)
   - [17.4. Módulo 4 / Integrante 4](historico/17/17.4/17.4.md)
+
+---
+
+## Referencias y base metodológica (SW708 — FIIS UNI)
+
+Las prácticas aplicadas en este repositorio (escenarios de atributos de calidad, ADRs, Modelo C4, *fitness functions* con `import-linter`, pruebas de caracterización y evaluación de *trade-offs*) se apoyan en la bibliografía oficial del curso **SW708 Arquitectura de Soluciones de Software (FIIS – UNI, Prof. Elio Navarrete Vilca)**:
+
+- Bass, L., Clements, P., & Kazman, R. (2021). *Software Architecture in Practice*. Addison-Wesley.
+- Richards, M., & Ford, N. (2020). *Fundamentals of Software Architecture*. O'Reilly.
+- Richards, M., & Ford, N. (2021). *Software Architecture: The Hard Parts*. O'Reilly.
+- Ford, N., Parsons, R., & Kua, P. (2022). *Building Evolutionary Architectures*. O'Reilly.
+- Martin, R. C. (2017). *Clean Architecture*. Prentice Hall.
+- Feathers, M. (2004). *Working Effectively with Legacy Code*. Prentice Hall.
+- ISO/IEC 25010 (*Systems and software Quality Requirements and Evaluation — SQuaRE*) y IEEE *SWEBOK Guide v4.0* (2024).
+- Modelo C4 (Structurizr DSL) y *Architecture Decision Records* (formato Michael Nygard).

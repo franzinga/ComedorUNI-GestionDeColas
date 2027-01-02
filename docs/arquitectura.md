@@ -75,8 +75,8 @@ Los archivos de evidencia se conservan en [`evidencias-framework/`](arquitectura
 
 | Estado | Commit | Resultado local | GitHub Actions |
 | --- | --- | --- | --- |
-| Rojo: imports deliberados de FastAPI | [`8dbed7b`](https://github.com/francito69/ComedorUNI-GestionDeColas/commit/8dbed7bda7023c2d7708955b9c82d28b40ca0b6a) | 2 reglas incumplidas; código 1. | [Build rojo](https://github.com/francito69/ComedorUNI-GestionDeColas/actions/runs/43383539928): arquitectura fallida y pruebas omitidas. |
-| Verde: reversión de la infracción | [`4a01847`](https://github.com/francito69/ComedorUNI-GestionDeColas/commit/4a0184765f22c80c58cd7d341b34ff7e0748b7f6) | 4 reglas cumplidas; código 0; 44 pruebas aprobadas. | [Build verde](https://github.com/francito69/ComedorUNI-GestionDeColas/actions/runs/43383718780): arquitectura y 44 pruebas aprobadas. |
+| Rojo: imports deliberados de FastAPI | [`8dbed7b`](https://github.com/franzinga/ComedorUNI-GestionDeColas/commit/8dbed7bda7023c2d7708955b9c82d28b40ca0b6a) | 2 reglas incumplidas; código 1. | [Build rojo](https://github.com/franzinga/ComedorUNI-GestionDeColas/actions/runs/43383539928): arquitectura fallida y pruebas omitidas. |
+| Verde: reversión de la infracción | [`4a01847`](https://github.com/franzinga/ComedorUNI-GestionDeColas/commit/4a0184765f22c80c58cd7d341b34ff7e0748b7f6) | 4 reglas cumplidas; código 0; 44 pruebas aprobadas. | [Build verde](https://github.com/franzinga/ComedorUNI-GestionDeColas/actions/runs/43383718780): arquitectura y 44 pruebas aprobadas. |
 
 ### Captura roja
 
@@ -93,7 +93,7 @@ Los archivos de evidencia se conservan en [`evidencias-framework/`](arquitectura
 - CI rojo: [salida de arquitectura](arquitectura/evidencias-framework/ci-rojo-arquitectura.txt), [log completo del job](arquitectura/evidencias-framework/ci-rojo-job.txt) y [estados de los pasos obtenidos de GitHub](arquitectura/evidencias-framework/ci-rojo-jobs.json).
 - CI verde: [salida de arquitectura](arquitectura/evidencias-framework/ci-verde-arquitectura.txt), [resultado de las pruebas](arquitectura/evidencias-framework/ci-verde-pruebas.txt) y [estados de los pasos obtenidos de GitHub](arquitectura/evidencias-framework/ci-verde-jobs.json).
 
-Los artefactos originales también están asociados a las ejecuciones: [rojo](https://github.com/francito69/ComedorUNI-GestionDeColas/actions/runs/43383539928/artifacts/14016769147) y [verde](https://github.com/francito69/ComedorUNI-GestionDeColas/actions/runs/43383718780/artifacts/14017891299). Se guardaron las copias anteriores en Git para conservar la evidencia cuando expiren los artefactos de Actions.
+Los artefactos originales también están asociados a las ejecuciones: [rojo](https://github.com/franzinga/ComedorUNI-GestionDeColas/actions/runs/43383539928/artifacts/14016769147) y [verde](https://github.com/franzinga/ComedorUNI-GestionDeColas/actions/runs/43383718780/artifacts/14017891299). Se guardaron las copias anteriores en Git para conservar la evidencia cuando expiren los artefactos de Actions.
 
 El historial conserva además un primer ciclo rojo/verde (`8db4fef` y `2aa6ef6`). Se repitió la demostración después de ajustar el tiempo de captura del terminal; las imágenes anteriores corresponden al segundo ciclo verificado.
 

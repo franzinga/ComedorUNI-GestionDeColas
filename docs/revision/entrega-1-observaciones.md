@@ -64,7 +64,7 @@ Cada usuario de GitHub, a quién pertenece y cómo aparece hoy en el historial:
 |---|---|---|---|
 | Fernández Dueñas, Yazid Elio | @Y2605 | «Y2605», «Y_2605», «YF2605» y «Yazid Fernandez» | Un solo nombre, el completo |
 | Fernández Iquise, Carlos Benjamín | @carlosfer3 | «Carlos», «cxrlos» y «carlosfer3» | Un solo nombre, el completo |
-| Inga Champi, Franz Joe | @francito69 | «Franz Inga» y «franz» | Un solo nombre, el completo |
+| Inga Champi, Franz Joe | @franzinga | «Franz Inga» y «franz» | Un solo nombre, el completo |
 | Rodríguez Neyra, Jhostin Leonardo | @xleao | «Jhostin Leonardo Rodriguez Neyra» | En los commits, nada: así debe verse. Falta poner su nombre en su perfil de GitHub |
 
 Los seis commits de @admin-teaching (firmados «admin-fiis» y «admin-teaching») y los 105 de @Farid-ZS son de marzo a junio de 2026, del curso anterior; el informe ya declara que el proyecto viene de SW603. Confirmen en un comentario de este pull request de quién es la cuenta @admin-teaching.

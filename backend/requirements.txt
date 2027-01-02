@@ -8,11 +8,12 @@ requests
 redis
 PyJWT[crypto]>=2.10,<3
 tzdata
-deepface
+deepface>=0.0.93,<0.1
 opencv-python<5
 psycopg2-binary
 Pillow
-tf-keras
+tensorflow>=2.16,<2.20
+tf-keras>=2.16,<2.20
 # Resiliencia (Lab 11): circuit breaker y reintentos sobre RabbitMQ
 pybreaker~=1.4
 tenacity~=9.1

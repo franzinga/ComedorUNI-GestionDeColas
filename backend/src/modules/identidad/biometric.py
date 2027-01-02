@@ -3,7 +3,6 @@ import io
 
 import numpy as np
 from PIL import Image
-from deepface import DeepFace
 
 
 def _b64_to_array(b64: str) -> np.ndarray:
@@ -14,6 +13,10 @@ def _b64_to_array(b64: str) -> np.ndarray:
 
 
 def compare_faces(ref_b64: str, probe_b64: str) -> tuple[bool, float]:
+    # Carga diferida (lazy import) para aislar fallos de TensorFlow/Keras
+    # y evitar que los workers de Uvicorn carguen el stack biométrico al arrancar.
+    from deepface import DeepFace
+
     img_ref = _b64_to_array(ref_b64)
     img_probe = _b64_to_array(probe_b64)
 
